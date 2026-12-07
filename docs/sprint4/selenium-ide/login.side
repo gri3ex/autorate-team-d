@@ -1,0 +1,21 @@
+{
+  "id": "login-test",
+  "version": "2.0",
+  "name": "Login to Buggy Rating",
+  "url": "https://buggy.justtestit.org",
+  "tests": [{
+    "id": "login",
+    "name": "Successful login form",
+    "commands": [{
+      "id": "1", "command": "open", "target": "/", "value": ""
+    }, {
+      "id": "2", "command": "type", "target": "name=login", "value": "T3_valid_user"
+    }, {
+      "id": "3", "command": "type", "target": "name=password", "value": "ValidPass1"
+    }, {
+      "id": "4", "command": "click", "target": "css=button.btn.btn-success", "value": ""
+    }, {
+      "id": "5", "command": "assertElementPresent", "target": "xpath=//button[contains(text(),'Logout')]", "value": ""
+    }]
+  }]
+}
