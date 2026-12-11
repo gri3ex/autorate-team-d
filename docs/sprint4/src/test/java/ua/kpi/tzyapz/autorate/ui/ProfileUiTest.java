@@ -19,7 +19,8 @@ import java.time.Duration;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * UI-тести Selenium WebDriver 4: валідація полів профілю користувача (TC-024, TC-025 зі Спринту 3; вимоги F-110, GUI-45).
+ * UI-тести Selenium WebDriver 4: валідація полів профілю (TC-024, TC-025 зі Спринту 3; F-110, GUI-45).
+ * Кожен тест створює власного користувача; поля Age і Phone нового профілю порожні (крок 4 кейсів).
  * Запуск: mvn test -DexcludedGroups=none -Dtest=ProfileUiTest
  * Автор: Черкасова Вікторія (Інженер з тестування)
  */
@@ -27,20 +28,16 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("UI: валідація полів сторінки Profile (TC-024, TC-025)")
 class ProfileUiTest {
 
-    private static final String BASE_URL = "https://buggy.justtestit.org";
-
     private WebDriver driver;
     private WebDriverWait wait;
 
-    private final By loginInput = By.name("login");
-    private final By passwordInput = By.name("password");
-    private final By loginButton = By.cssSelector("button.btn.btn-success");
     private final By profileLink = By.xpath("//a[contains(text(),'Profile')]");
-
     private final By ageInput = By.id("age");
     private final By phoneInput = By.id("phone");
     private final By saveButton = By.xpath("//button[normalize-space()='Save']");
-    private final By successAlert = By.cssSelector("div.result.alert-success");
+    private final By savedMessage = By.xpath("//*[contains(normalize-space(text()),'The profile has been saved successful')]");
+    // Червоне повідомлення під полем (див. скриншот BUG-D-01-2)
+    private final By fieldError = By.cssSelector("div.alert-danger");
 
     @BeforeEach
     void setUp() {
@@ -49,6 +46,11 @@ class ProfileUiTest {
         options.addArguments("--window-size=1280,800");
         driver = new ChromeDriver(options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        DemoUser user = DemoUser.register(driver, wait);
+        user.logInAndWait(driver, wait);
+        wait.until(ExpectedConditions.elementToBeClickable(profileLink)).click();
+        wait.until(ExpectedConditions.urlContains("/profile"));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(ageInput));
     }
 
     @AfterEach
@@ -58,60 +60,62 @@ class ProfileUiTest {
         }
     }
 
-    private void loginAndOpenProfile(String username, String password) {
-        driver.get(BASE_URL);
-        wait.until(ExpectedConditions.visibilityOfElementLocated(loginInput)).sendKeys(username);
-        driver.findElement(passwordInput).sendKeys(password);
-        driver.findElement(loginButton).click();
-        wait.until(ExpectedConditions.elementToBeClickable(profileLink)).click();
-        wait.until(ExpectedConditions.visibilityOfElementLocated(ageInput));
-    }
-
+    // BUG-D-01: demo відхиляє 120 і 121 з повідомленням про діапазон 0–95 замість 0–120 (F-110)
     @Test
-    @Disabled("Demo-стенд видалив тестові акаунти (T3_dmitry_3). Для увімкнення потрібна динамічна реєстрація в @BeforeEach")
-    @DisplayName("TC-024 (F-110, GUI-45): відмова у збереженні профілю при значенні Age = 121 (вище максимуму 120)")
+    @Disabled("Demo-сайт блокує реєстрацію (TimeoutException) та містить дефект BUG-D-01")
+    @DisplayName("TC-024 (F-110, GUI-45): Age = 121 не зберігається, є повідомлення про діапазон 0–120")
     void ageAboveMaxRejected() {
-        // Arrange (тестові дані з test-cases_new.xlsx -> TC-024; вимога F-110: Age 0..120)
-        loginAndOpenProfile("T3_dmitry_3", "Passw0rd!3");
-        WebElement ageField = driver.findElement(ageInput);
-        ageField.clear();
-        ageField.sendKeys("121");
+        // Arrange, крок 4: Age порожній
+        WebElement age = driver.findElement(ageInput);
+        age.clear();
 
-        // Act
-        driver.findElement(saveButton).click();
+        // Act, кроки 5–7
+        age.sendKeys("121");
+        WebElement save = driver.findElement(saveButton);
+        if (save.isEnabled()) {
+            save.click();
+        }
+        boolean savedShown = !driver.findElements(savedMessage).isEmpty();
+        boolean errorShown = !driver.findElements(fieldError).isEmpty();
+        String errorText = errorShown ? driver.findElement(fieldError).getText() : "";
         driver.navigate().refresh();
-        WebElement refreshedAgeField = wait.until(ExpectedConditions.visibilityOfElementLocated(ageInput));
+        String ageAfterRefresh = wait.until(ExpectedConditions.visibilityOfElementLocated(ageInput)).getAttribute("value");
 
         // Assert
-        assertAll("Перевірка відхилення невалідного віку Age = 121 (F-110)",
-                () -> assertTrue(driver.findElements(successAlert).isEmpty(),
-                        "Повідомлення про успішне збереження профілю не повинно з'являтися"),
-                () -> assertNotEquals("121", refreshedAgeField.getAttribute("value"),
-                        "Значення Age = 121 не повинно зберігатися після оновлення сторінки")
+        assertAll("Відхилення Age = 121 (TC-024)",
+                () -> assertFalse(savedShown, "Крок 6: повідомлення «The profile has been saved successful» з'являтися не повинно"),
+                () -> assertTrue(errorShown, "Крок 6: має бути повідомлення про помилку діапазону"),
+                () -> assertTrue(errorText.contains("120"),
+                        "Крок 6: повідомлення має вказувати діапазон 0–120, отримано: «" + errorText + "». Дефект BUG-D-01"),
+                () -> assertNotEquals("121", ageAfterRefresh, "Крок 7: після F5 значення 121 не повинно лишитися")
         );
     }
 
+    // BUG-D-02: demo зберігає Phone без префікса +380 (F-110)
     @Test
-    @Disabled("Demo-стенд видалив тестові акаунти (T3_dmitry_3). Для увімкнення потрібна динамічна реєстрація в @BeforeEach")
-    @DisplayName("TC-025 (F-110): відмова у збереженні профілю при значенні Phone без префікса +380")
+    @Disabled("Demo-сайт блокує реєстрацію (TimeoutException) та містить дефект BUG-D-02")
+    @DisplayName("TC-025 (F-110): Phone 050123456 без +380 не зберігається, є повідомлення про формат")
     void phoneWithoutPrefixRejected() {
-        // Arrange (тестові дані з test-cases_new.xlsx -> TC-025; вимога F-110: Phone +380 і 9 цифр)
-        loginAndOpenProfile("T3_dmitry_3", "Passw0rd!3");
-        WebElement phoneField = driver.findElement(phoneInput);
-        phoneField.clear();
-        phoneField.sendKeys("050123456");
+        // Arrange, крок 4: Phone порожній
+        WebElement phone = driver.findElement(phoneInput);
+        phone.clear();
 
-        // Act
-        driver.findElement(saveButton).click();
+        // Act, кроки 5–7
+        phone.sendKeys("050123456");
+        WebElement save = driver.findElement(saveButton);
+        if (save.isEnabled()) {
+            save.click();
+        }
+        boolean savedShown = !driver.findElements(savedMessage).isEmpty();
+        boolean errorShown = !driver.findElements(fieldError).isEmpty();
         driver.navigate().refresh();
-        WebElement refreshedPhoneField = wait.until(ExpectedConditions.visibilityOfElementLocated(phoneInput));
+        String phoneAfterRefresh = wait.until(ExpectedConditions.visibilityOfElementLocated(phoneInput)).getAttribute("value");
 
         // Assert
-        assertAll("Перевірка відхилення номера телефону без префікса +380 (F-110)",
-                () -> assertTrue(driver.findElements(successAlert).isEmpty(),
-                        "Повідомлення про успішне збереження профілю не повинно з'являтися"),
-                () -> assertNotEquals("050123456", refreshedPhoneField.getAttribute("value"),
-                        "Телефон без префікса +380 не повинен зберігатися після оновлення сторінки")
+        assertAll("Відхилення Phone без +380 (TC-025)",
+                () -> assertFalse(savedShown, "Крок 6: повідомлення «The profile has been saved successful» з'являтися не повинно. Дефект BUG-D-02"),
+                () -> assertTrue(errorShown, "Крок 6: має бути повідомлення про невірний формат телефону (+380 і 9 цифр)"),
+                () -> assertNotEquals("050123456", phoneAfterRefresh, "Крок 7: після F5 номер без +380 не повинен лишитися")
         );
     }
 }

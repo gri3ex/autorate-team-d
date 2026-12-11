@@ -1,27 +1,27 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.autorate.VoteValidatorTest
 -------------------------------------------------------------------------------
-Tests run: 22, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.030 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.VoteValidatorTest
-ua.kpi.tzyapz.autorate.VoteValidatorTest.sameUserDifferentModelAccepted -- Time elapsed: 0 s <<< FAILURE!
+Tests run: 22, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.055 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.VoteValidatorTest
+ua.kpi.tzyapz.autorate.VoteValidatorTest.sameUserDifferentModelAccepted -- Time elapsed: 0.001 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Голос за іншу модель має прийматися (очікується порожній список), отримано: [повторний голос]. Дефект BUG-M-03 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.VoteValidatorTest.sameUserDifferentModelAccepted(votevalidatortest.java:67)
+	at ua.kpi.tzyapz.autorate.VoteValidatorTest.sameUserDifferentModelAccepted(VoteValidatorTest.java:67)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.VoteValidatorTest.validRatingAccepted(int)[5] -- Time elapsed: 0 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.VoteValidatorTest.validRatingAccepted(int)[5] -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Оцінка 5 входить у діапазон 1..5 і має прийматися, отримано: [оцінка поза межами 1..5]. Дефект BUG-M-04 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.VoteValidatorTest.validRatingAccepted(votevalidatortest.java:104)
+	at ua.kpi.tzyapz.autorate.VoteValidatorTest.validRatingAccepted(VoteValidatorTest.java:104)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)

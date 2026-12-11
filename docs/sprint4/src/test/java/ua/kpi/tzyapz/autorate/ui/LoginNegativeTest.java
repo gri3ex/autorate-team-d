@@ -57,15 +57,15 @@ class LoginNegativeTest {
     @Test
     @DisplayName("TC-011 (F-40, GUI-30, U-20): відмова у вході при введенні невірного пароля для існуючого логіна")
     void wrongPasswordShowsError() {
-        // Arrange (тестові дані з test-cases_new.xlsx -> TC-011)
-        driver.get(BASE_URL);
-        String existingLogin = "T3_valid_user";
+        // Arrange: існуючий користувач (створюється в тесті; T3_valid_user із кейсу міг бути видалений на demo)
+        DemoUser user = DemoUser.register(driver, wait);
         String wrongPassword = "WrongPass9";
+        driver.get(BASE_URL);
 
         WebElement loginField = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(loginInput));
         loginField.clear();
-        loginField.sendKeys(existingLogin);
+        loginField.sendKeys(user.login);
 
         WebElement passwordField = driver.findElement(passwordInput);
         passwordField.clear();

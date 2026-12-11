@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.autorate.LeadReviewTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.085 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.LeadReviewTest
-ua.kpi.tzyapz.autorate.LeadReviewTest.modelWithFourVotesExcluded -- Time elapsed: 0.021 s <<< FAILURE!
+Tests run: 5, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.115 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.LeadReviewTest
+ua.kpi.tzyapz.autorate.LeadReviewTest.modelWithFourVotesExcluded -- Time elapsed: 0.031 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Модель із 4 голосами не має рангу (F-130: ≥5). Дефект BUG-M-02 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -26,7 +26,7 @@ org.opentest4j.AssertionFailedError: Перший — найвищий рейт�
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[1] -- Time elapsed: 0.014 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[1] -- Time elapsed: 0.019 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Коментар [null] має бути відхилений. Дефект BUG-M-05 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -67,7 +67,7 @@ org.opentest4j.AssertionFailedError: Коментар [null] має бути в�
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[2] -- Time elapsed: 0.001 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[2] -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Коментар [] має бути відхилений. Дефект BUG-M-05 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -115,7 +115,7 @@ org.opentest4j.AssertionFailedError: Коментар [] має бути від�
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[3] -- Time elapsed: 0.001 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[3] -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Коментар [   ] має бути відхилений. Дефект BUG-M-05 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)

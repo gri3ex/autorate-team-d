@@ -16,7 +16,9 @@
 За вимогою **BL-10** (SRS 1.1) результат округлюється до 0,1 за правилом HALF_UP. У коді `RatingAggregator.average` використовується `RoundingMode.DOWN`.
 
 ### Кроки відтворення
-1. Запустити `mvn test -Dtest=RatingAggregatorTest#weightedAverageRoundedHalfUp`.
+1. Створити `RatingAggregator aggregator = new RatingAggregator();`.
+2. Викликати `aggregator.average(votes)`, де `votes` — чотири голоси `new Vote("u1", "m1", rating, reputation, "Good car")` із парами (оцінка, репутація): (5,1), (5,1), (5,1), (4,1).
+3. Те саме виконує тест `RatingAggregatorTest.weightedAverageRoundedHalfUp`: `mvn test -Dtest=RatingAggregatorTest#weightedAverageRoundedHalfUp`.
 
 ### Фактичний результат
 `expected: <4.8> but was: <4.7>`.
@@ -37,7 +39,9 @@
 За вимогою **BL-20** модель отримує ранг лише за наявності **≥5 голосів**. У коді `RatingAggregator` константа `MIN_VOTES = 3` і фільтр `votes > MIN_VOTES`, тому модель із 4 голосами помилково потрапляє до Top-N.
 
 ### Кроки відтворення
-1. Запустити `mvn test -Dtest=LeadReviewTest#modelWithFourVotesExcluded`.
+1. Створити `RatingAggregator aggregator = new RatingAggregator();`.
+2. Викликати `aggregator.topN(List.of(new CarModel("A", "B", 4.5, 4)), 10)` — одна модель із 4 голосами, n = 10.
+3. Те саме виконує тест `LeadReviewTest.modelWithFourVotesExcluded`: `mvn test -Dtest=LeadReviewTest#modelWithFourVotesExcluded`.
 
 ### Фактичний результат
 Повертається список із 1 моделі (модель із 4 голосами).
@@ -58,7 +62,10 @@
 За вимогою **BL-30** голос відхиляється лише тоді, коли серед `existingVotes` вже є запис із тією самою парою `(userId, modelId)`. У коді перевірка виконується лише за `vote.userId().equals(userId)` без порівняння `modelId`.
 
 ### Кроки відтворення
-1. Запустити `mvn test -Dtest=VoteValidatorTest#sameUserDifferentModelAccepted`.
+1. Створити `VoteValidator validator = new VoteValidator();`.
+2. Підготувати `existingVotes = List.of(new Vote("u1", "m1", 5, 1, "Перший голос за модель m1"))`.
+3. Викликати `validator.validate("u1", "m2", 4, "Голос за іншу модель m2", existingVotes)` — той самий користувач, інша модель.
+4. Те саме виконує тест `VoteValidatorTest.sameUserDifferentModelAccepted`: `mvn test -Dtest=VoteValidatorTest#sameUserDifferentModelAccepted`.
 
 ### Фактичний результат
 Метод повертає `["повторний голос"]`, відхиляючи голос за нову модель.
@@ -121,7 +128,9 @@
 За вимогою **BL-60** порожній або пробільний запит дає порожній результат. У методі `ModelSearch.search` для `query == null || query.isBlank()` повертається `new ArrayList<>(models)`, тобто весь каталог.
 
 ### Кроки відтворення
-1. Запустити `mvn test -Dtest=ModelSearchTest#blankQueryReturnsEmpty`.
+1. Створити `ModelSearch search = new ModelSearch();` і каталог `List.of(new CarModel("Lamborghini", "Diablo", 4.6, 12), new CarModel("Ferrari", "F40", 4.2, 8))`.
+2. Викликати `search.search(query, catalog)` для кожного `query`: `null`, `""`, `"   "`.
+3. Те саме виконує тест `ModelSearchTest.blankQueryReturnsEmpty` (3 набори): `mvn test -Dtest=ModelSearchTest#blankQueryReturnsEmpty`.
 
 ### Фактичний результат
 Для трьох запитів метод повертає список із 2 моделей (весь каталог).

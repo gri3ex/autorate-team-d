@@ -76,4 +76,35 @@ class RatingAggregatorTest {
     void nullModelsThrows() {
         assertThrows(IllegalArgumentException.class, () -> aggregator.topN(null, 1));
     }
+
+    @Test
+    @DisplayName("BL-20: Top-N упорядковано за рейтингом за спаданням")
+    void topNOrdersByRatingDescending() {
+        // arrange
+        var low = new CarModel("Audi", "A4", 3.0, 5);
+        var high = new CarModel("BMW", "X5", 5.0, 5);
+        var mid = new CarModel("Ford", "Focus", 4.0, 5);
+
+        // act
+        var top = aggregator.topN(List.of(low, high, mid), 3);
+
+        // assert
+        assertEquals(List.of(high, mid, low), top);
+    }
+
+    @Test
+    @DisplayName("BL-20: Top-N повертає не більше n моделей — найкращих за рейтингом")
+    void topNReturnsAtMostNBestModels() {
+        // arrange
+        var m3 = new CarModel("Audi", "A4", 3.0, 5);
+        var m5 = new CarModel("BMW", "X5", 5.0, 5);
+        var m4 = new CarModel("Ford", "Focus", 4.0, 5);
+        var m45 = new CarModel("Kia", "Ceed", 4.5, 5);
+
+        // act
+        var top = aggregator.topN(List.of(m3, m5, m4, m45), 2);
+
+        // assert
+        assertEquals(List.of(m5, m45), top);
+    }
 }

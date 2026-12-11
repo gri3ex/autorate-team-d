@@ -12,20 +12,23 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.junit.jupiter.api.Disabled;
 
 import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * UI-тест Selenium WebDriver 4: перевірка форми входу (TC-010).
- * Автор: Керівник тестування (Андрій).
+ * UI-тест Selenium WebDriver 4: успішний вхід (TC-010 зі Спринту 3; вимоги F-40, GUI-10, GUI-30).
+ * Тест виконує кроки 1–5 кейсу: поля входу на головній, введення даних, вхід, вихід.
+ * Запуск: mvn test -DexcludedGroups=none -Dtest=LoginUiTest
+ * Автор: Керівник тестування (Андрій)
  */
 @Tag("ui")
-@DisplayName("UI: перевірка форми входу (TC-010, GUI-10)")
+@DisplayName("UI: успішний вхід зареєстрованого користувача (TC-010)")
 class LoginUiTest {
 
-    private static final String BASE_URL = "https://buggy.justtestit.org";
+    private static final String BASE_URL = DemoUser.BASE_URL;
     private WebDriver driver;
     private WebDriverWait wait;
 
@@ -46,22 +49,51 @@ class LoginUiTest {
     }
 
     @Test
-    @DisplayName("TC-010 (GUI-10, F-40): відображення полів входу на головній сторінці")
-    void loginFormIsDisplayed() {
-        // arrange
+    @Disabled("Demo-сайт блокує реєстрацію нових користувачів (TimeoutException)")
+    @DisplayName("TC-010 (F-40, GUI-10, GUI-30): вхід показує «Hi, Іван», Profile і Logout; після виходу знову поля входу")
+    void successfulLoginShowsGreeting() {
+        // Arrange: свіжий акаунт замість T3_existing (його може видалити постачальник demo)
+        DemoUser user = DemoUser.register(driver, wait);
+
+        // Act, крок 1: головна сторінка, верхня панель
         driver.get(BASE_URL);
+        WebElement loginField = wait.until(ExpectedConditions.visibilityOfElementLocated(DemoUser.LOGIN_INPUT));
+        WebElement passwordField = driver.findElement(DemoUser.PASSWORD_INPUT);
+        WebElement loginButton = driver.findElement(DemoUser.LOGIN_BUTTON);
+        boolean registerShown = driver.findElement(
+                By.xpath("//*[self::a or self::button][normalize-space()='Register']")).isDisplayed();
+        boolean topBarShown = loginField.isDisplayed() && passwordField.isDisplayed()
+                && loginButton.isDisplayed() && registerShown;
 
-        // act
-        WebElement loginField = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(By.name("login")));
-        WebElement passwordField = driver.findElement(By.name("password"));
-        WebElement loginButton = driver.findElement(By.cssSelector("button.btn.btn-success"));
+        // Act, кроки 2–3: логін відкритим текстом, пароль замасковано
+        loginField.sendKeys(user.login);
+        passwordField.sendKeys(DemoUser.PASSWORD);
+        String loginType = loginField.getAttribute("type");
+        String passwordType = passwordField.getAttribute("type");
 
-        // assert
-        assertAll("Перевірка елементів верхньої панелі (GUI-10)",
-                () -> assertTrue(loginField.isDisplayed(), "Поле Login має бути видимим"),
-                () -> assertTrue(passwordField.isDisplayed(), "Поле Password має бути видимим"),
-                () -> assertTrue(loginButton.isDisplayed(), "Кнопка Login має бути видимою")
+        // Act, крок 4: вхід
+        loginButton.click();
+        WebElement logout = wait.until(ExpectedConditions.visibilityOfElementLocated(DemoUser.LOGOUT_BUTTON));
+        WebElement greeting = driver.findElement(By.xpath("//*[contains(normalize-space(text()),'Hi,')]"));
+        WebElement profile = driver.findElement(By.xpath("//a[contains(text(),'Profile')]"));
+        boolean greetingOk = greeting.getText().contains("Hi, " + user.firstName);
+        boolean profileShown = profile.isDisplayed();
+        boolean logoutShown = logout.isDisplayed();
+
+        // Act, крок 5: вихід
+        logout.click();
+        boolean loginFieldsBack = wait.until(ExpectedConditions.visibilityOfElementLocated(DemoUser.LOGIN_INPUT)).isDisplayed()
+                && driver.findElement(DemoUser.PASSWORD_INPUT).isDisplayed();
+
+        // Assert
+        assertAll("Успішний вхід (TC-010)",
+                () -> assertTrue(topBarShown, "Крок 1: у верхній панелі мають бути Login, Password, Login і Register (GUI-10)"),
+                () -> assertEquals("text", loginType, "Крок 2: логін має відображатися відкритим текстом"),
+                () -> assertEquals("password", passwordType, "Крок 3: пароль має бути замасковано"),
+                () -> assertTrue(greetingOk, "Крок 4: очікується «Hi, " + user.firstName + "», отримано: " + greeting.getText()),
+                () -> assertTrue(profileShown, "Крок 4: посилання Profile має бути видимим (GUI-30)"),
+                () -> assertTrue(logoutShown, "Крок 4: кнопка Logout має бути видимою (GUI-30)"),
+                () -> assertTrue(loginFieldsBack, "Крок 5: після виходу знову мають бути поля Login і Password")
         );
     }
 }

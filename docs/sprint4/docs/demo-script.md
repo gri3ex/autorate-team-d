@@ -6,17 +6,17 @@
 ### Хвилина 0-2: Запуск юніт-тестів (Андрій)
 1. Відкрити термінал у корені проєкту (де лежить `pom.xml`).
 2. Виконати команду `mvn clean test`.
-3. Показати екран: `Tests run: 54, Failures: 11, Skipped: 2`. Пояснити: «Це нормально, тести ловлять дефекти, які ми знайшли в модулі v1».
+3. Показати екран: `Tests run: 56, Failures: 11, Skipped: 2`. Пояснити: «Це нормально, тести ловлять дефекти, які ми знайшли в модулі v1».
 
 ### Хвилина 2-4: Демонстрація «червоних» тестів (Андрій + Дмитро)
 1. Відкрити звіт `target/surefire-reports/ua.kpi.tzyapz.autorate.RatingAggregatorTest.txt`.
 2. Показати, як тест `weightedAverageRoundedHalfUp` падає через дефект D1 (BUG-M-01), який знайшов Євгеній.
-3. Відкрити файл `bug_reports.md` і показати, як цей дефект оформлено за шаблоном.
+3. Відкрити файл `bug-reports-module.md` і показати, як цей дефект оформлено за шаблоном.
 
 ### Хвилина 4-6: UI-тест без headless (Вікторія)
 1. Відкрити файл `src/test/java/.../ui/LoginUiTest.java`.
 2. Закоментувати рядок `options.addArguments("--headless=new");`.
-3. Запустити `mvn test -DexcludedGroups=none -Dtest=LoginUiTest`.
+3. Запустити `mvn test -DexcludedGroups=none -Dtest=LoginNegativeTest`.
 4. Показати, як фізично відкривається вікно Chrome, і тест перевіряє наявність форми входу.
 
 ### Хвилина 6-8: Матриця та Selenium IDE (Андрій)
