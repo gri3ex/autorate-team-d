@@ -17,11 +17,6 @@ import java.time.Duration;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * UI-тест Selenium WebDriver 4: відмова у вході при невірному паролі (TC-011 зі Спринту 3; вимоги F-40, GUI-30, U-20).
- * Запуск: mvn test -DexcludedGroups=none -Dtest=LoginNegativeTest
- * Автор: Черкасова Вікторія (Інженер з тестування)
- */
 @Tag("ui")
 @DisplayName("UI: негативний сценарій входу в систему (TC-011)")
 class LoginNegativeTest {

@@ -13,11 +13,6 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Юніт-тести для класу VoteValidator (вимоги BL-30, BL-40, BL-50, BL-80 з SRS 1.1).
- * Автор: Черкасова Вікторія (Інженер з тестування)
- * Рецензент: Виженко Андрій
- */
 @Tag("unit")
 @DisplayName("VoteValidator — валідація голосу (BL-30, BL-40, BL-50, BL-80)")
 class VoteValidatorTest {

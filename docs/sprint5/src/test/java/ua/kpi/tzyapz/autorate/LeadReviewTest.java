@@ -12,10 +12,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Тести керівника тестування: наскрізні тести, що фіксують дефекти модуля v1.
- * Автор: Керівник тестування (Андрій).
- */
 @Tag("unit")
 @DisplayName("LeadReviewTest — тести керівника (D2, D5, D8)")
 class LeadReviewTest {

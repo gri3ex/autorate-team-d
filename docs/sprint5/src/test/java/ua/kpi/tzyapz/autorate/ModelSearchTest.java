@@ -14,14 +14,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Юніт-тести для класу ModelSearch (вимоги BL-60, BL-65, BL-70 з SRS 1.1).
- * Автор: Дегтяр Дмитро (Скрам-майстер)
- * Рецензент: Московський Євгеній або Черкасова Вікторія (не автор)
- *
- * Тест sortByRatingDescending (дефект D8 / BUG-M-08) лежить у LeadReviewTest (автор Виженко Андрій),
- * тому тут не дублюється; тут перевіряються решта правил BL-70.
- */
 @Tag("unit")
 @DisplayName("ModelSearch — пошук і сортування моделей (BL-60, BL-65, BL-70)")
 class ModelSearchTest {
