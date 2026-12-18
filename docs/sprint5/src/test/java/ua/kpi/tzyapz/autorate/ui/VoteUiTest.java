@@ -92,7 +92,6 @@ class VoteUiTest {
 
     // BUG-D-05: на demo у формі «Votes» немає списку Rating; кроки 5–6 кейсу неможливі, тест лишається червоним
     @Test
-    @Disabled("Demo-сайт блокує реєстрацію нових користувачів (TimeoutException)")
     @DisplayName("TC-017 (F-90, GUI-80, BL-40, BL-50): голосування за Lamborghini Diablo з Rating 5 і коментарем у 26 символів")
     void successfulVoteIncrementsCounter() {
         // Arrange: кроки 3–4
@@ -130,7 +129,6 @@ class VoteUiTest {
 
     // BUG-D-06: на demo голос з порожнім коментарем зараховується; BUG-D-05: немає списку Rating
     @Test
-    @Disabled("Demo-сайт блокує реєстрацію нових користувачів (TimeoutException)")
     @DisplayName("TC-018 (F-90, BL-50): голос з порожнім коментарем для Bugatti Chiron відхиляється")
     void emptyCommentVoteRejected() {
         // Arrange: кроки 3–4 (модель Bugatti Chiron)

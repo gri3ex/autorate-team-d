@@ -1,15 +1,27 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.autorate.ModelSearchTest
 -------------------------------------------------------------------------------
-Tests run: 14, Failures: 3, Errors: 0, Skipped: 2, Time elapsed: 0.037 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.ModelSearchTest
-ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(String)[1] -- Time elapsed: 0 s <<< FAILURE!
+Tests run: 14, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.065 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.ModelSearchTest
+ua.kpi.tzyapz.autorate.ModelSearchTest.fuzzySearchLevenshteinOne -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Запит із відстанню Левенштейна 1 має знаходити Lamborghini. Дефект BUG-M-07 ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at ua.kpi.tzyapz.autorate.ModelSearchTest.fuzzySearchLevenshteinOne(ModelSearchTest.java:129)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(String)[1] -- Time elapsed: 0.003 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Порожній запит має давати порожній результат, отримано 2 моделей. Дефект BUG-M-06 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(ModelSearchTest.java:90)
+	at ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(ModelSearchTest.java:82)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
@@ -43,14 +55,14 @@ org.opentest4j.AssertionFailedError: Порожній запит має дава
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(String)[2] -- Time elapsed: 0.001 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(String)[2] -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Порожній запит має давати порожній результат, отримано 2 моделей. Дефект BUG-M-06 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(ModelSearchTest.java:90)
+	at ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(ModelSearchTest.java:82)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
@@ -91,14 +103,14 @@ org.opentest4j.AssertionFailedError: Порожній запит має дава
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(String)[3] -- Time elapsed: 0 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(String)[3] -- Time elapsed: 0.001 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Порожній запит має давати порожній результат, отримано 2 моделей. Дефект BUG-M-06 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(ModelSearchTest.java:90)
+	at ua.kpi.tzyapz.autorate.ModelSearchTest.blankQueryReturnsEmpty(ModelSearchTest.java:82)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)

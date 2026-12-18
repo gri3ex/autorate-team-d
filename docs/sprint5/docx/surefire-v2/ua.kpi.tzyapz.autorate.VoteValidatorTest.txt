@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.autorate.VoteValidatorTest
 -------------------------------------------------------------------------------
-Tests run: 22, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.028 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.VoteValidatorTest
-ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(String)[1] -- Time elapsed: 0.004 s <<< FAILURE!
+Tests run: 22, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.042 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.VoteValidatorTest
+ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(String)[1] -- Time elapsed: 0.006 s <<< FAILURE!
 org.opentest4j.MultipleFailuresError: 
 Перевірка відхилення стоп-слова у фразі: Це справжній SPAM у коментарі! (2 failures)
 	org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
@@ -10,7 +10,7 @@ org.opentest4j.MultipleFailuresError:
 	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
 	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
 	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2961)
-	at ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(VoteValidatorTest.java:164)
+	at ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(VoteValidatorTest.java:159)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
@@ -57,7 +57,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
 		at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)
 		at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)
-		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$0(VoteValidatorTest.java:165)
+		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$0(VoteValidatorTest.java:160)
 		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
 		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
 		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
@@ -74,7 +74,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 		at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 		at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$1(VoteValidatorTest.java:166)
+		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$1(VoteValidatorTest.java:161)
 		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
 		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
 		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
@@ -86,7 +86,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
 		... 42 more
 
-ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(String)[3] -- Time elapsed: 0.001 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(String)[3] -- Time elapsed: 0.006 s <<< FAILURE!
 org.opentest4j.MultipleFailuresError: 
 Перевірка відхилення стоп-слова у фразі: Переходьте на сайт Casino, вигравайте! (2 failures)
 	org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
@@ -94,7 +94,7 @@ org.opentest4j.MultipleFailuresError:
 	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
 	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
 	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2961)
-	at ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(VoteValidatorTest.java:164)
+	at ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(VoteValidatorTest.java:159)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
@@ -141,7 +141,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
 		at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)
 		at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)
-		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$0(VoteValidatorTest.java:165)
+		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$0(VoteValidatorTest.java:160)
 		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
 		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
 		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
@@ -158,7 +158,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 		at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 		at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$1(VoteValidatorTest.java:166)
+		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$1(VoteValidatorTest.java:161)
 		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
 		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
 		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
@@ -170,7 +170,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
 		... 42 more
 
-ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(String)[4] -- Time elapsed: 0.001 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(String)[4] -- Time elapsed: 0 s <<< FAILURE!
 org.opentest4j.MultipleFailuresError: 
 Перевірка відхилення стоп-слова у фразі: Найкраще КАЗИНО онлайн (2 failures)
 	org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
@@ -178,7 +178,7 @@ org.opentest4j.MultipleFailuresError:
 	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
 	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
 	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2961)
-	at ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(VoteValidatorTest.java:164)
+	at ua.kpi.tzyapz.autorate.VoteValidatorTest.stopWordsRejectedIgnoringCaseAndPunctuation(VoteValidatorTest.java:159)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
@@ -225,7 +225,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
 		at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)
 		at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)
-		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$0(VoteValidatorTest.java:165)
+		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$0(VoteValidatorTest.java:160)
 		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
 		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
 		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
@@ -242,7 +242,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 		at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 		at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$1(VoteValidatorTest.java:166)
+		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$stopWordsRejectedIgnoringCaseAndPunctuation$1(VoteValidatorTest.java:161)
 		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
 		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
 		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
@@ -254,14 +254,14 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:77)
 		... 42 more
 
-ua.kpi.tzyapz.autorate.VoteValidatorTest.customStopWords -- Time elapsed: 0.001 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.VoteValidatorTest.customStopWords -- Time elapsed: 0.003 s <<< FAILURE!
 org.opentest4j.MultipleFailuresError: 
 Перевірка роботи власного стоп-списку (1 failure)
 	org.opentest4j.AssertionFailedError: Слово з власного стоп-списку має відхилятися, отримано: [] ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:80)
 	at org.junit.jupiter.api.AssertAll.assertAll(AssertAll.java:44)
 	at org.junit.jupiter.api.Assertions.assertAll(Assertions.java:2961)
-	at ua.kpi.tzyapz.autorate.VoteValidatorTest.customStopWords(VoteValidatorTest.java:198)
+	at ua.kpi.tzyapz.autorate.VoteValidatorTest.customStopWords(VoteValidatorTest.java:193)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
@@ -271,7 +271,7 @@ org.opentest4j.MultipleFailuresError:
 		at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 		at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 		at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$customStopWords$0(VoteValidatorTest.java:199)
+		at ua.kpi.tzyapz.autorate.VoteValidatorTest.lambda$customStopWords$0(VoteValidatorTest.java:194)
 		at org.junit.jupiter.api.AssertAll.lambda$assertAll$0(AssertAll.java:68)
 		at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
 		at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)

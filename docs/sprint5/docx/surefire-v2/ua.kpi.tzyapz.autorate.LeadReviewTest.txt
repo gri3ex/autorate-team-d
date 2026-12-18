@@ -1,27 +1,27 @@
 -------------------------------------------------------------------------------
 Test set: ua.kpi.tzyapz.autorate.LeadReviewTest
 -------------------------------------------------------------------------------
-Tests run: 5, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.088 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.LeadReviewTest
-ua.kpi.tzyapz.autorate.LeadReviewTest.modelWithFourVotesExcluded -- Time elapsed: 0.024 s <<< FAILURE!
+Tests run: 5, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.148 s <<< FAILURE! -- in ua.kpi.tzyapz.autorate.LeadReviewTest
+ua.kpi.tzyapz.autorate.LeadReviewTest.modelWithFourVotesExcluded -- Time elapsed: 0.034 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Модель із 4 голосами не має рангу (F-130: ≥5). Дефект BUG-M-02 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.LeadReviewTest.modelWithFourVotesExcluded(LeadReviewTest.java:47)
+	at ua.kpi.tzyapz.autorate.LeadReviewTest.modelWithFourVotesExcluded(LeadReviewTest.java:43)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[1] -- Time elapsed: 0.013 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[1] -- Time elapsed: 0.034 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Коментар [null] має бути відхилений. Дефект BUG-M-05 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(LeadReviewTest.java:63)
+	at ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(LeadReviewTest.java:59)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
@@ -55,14 +55,14 @@ org.opentest4j.AssertionFailedError: Коментар [null] має бути в�
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[2] -- Time elapsed: 0.002 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[2] -- Time elapsed: 0.003 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Коментар [] має бути відхилений. Дефект BUG-M-05 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(LeadReviewTest.java:63)
+	at ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(LeadReviewTest.java:59)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)
@@ -103,14 +103,14 @@ org.opentest4j.AssertionFailedError: Коментар [] має бути від�
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
 
-ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[3] -- Time elapsed: 0.001 s <<< FAILURE!
+ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(String)[3] -- Time elapsed: 0.004 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: Коментар [   ] має бути відхилений. Дефект BUG-M-05 ==> expected: <true> but was: <false>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
 	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
 	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
 	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
-	at ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(LeadReviewTest.java:63)
+	at ua.kpi.tzyapz.autorate.LeadReviewTest.emptyCommentRejected(LeadReviewTest.java:59)
 	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
 	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:186)
 	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:214)

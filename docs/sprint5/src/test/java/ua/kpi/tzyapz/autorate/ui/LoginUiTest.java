@@ -43,7 +43,6 @@ class LoginUiTest {
     }
 
     @Test
-    @Disabled("Demo-сайт блокує реєстрацію нових користувачів (TimeoutException)")
     @DisplayName("TC-010 (F-40, GUI-10, GUI-30): вхід показує «Hi, Іван», Profile і Logout; після виходу знову поля входу")
     void successfulLoginShowsGreeting() {
         // Arrange: свіжий акаунт замість T3_existing (його може видалити постачальник demo)

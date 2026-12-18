@@ -56,7 +56,6 @@ class ProfileUiTest {
 
     // BUG-D-01: demo відхиляє 120 і 121 з повідомленням про діапазон 0–95 замість 0–120 (F-110)
     @Test
-    @Disabled("Demo-сайт блокує реєстрацію нових користувачів (TimeoutException)")
     @DisplayName("TC-024 (F-110, GUI-45): Age = 121 не зберігається, є повідомлення про діапазон 0–120")
     void ageAboveMaxRejected() {
         // Arrange, крок 4: Age порожній
@@ -87,7 +86,6 @@ class ProfileUiTest {
 
     // BUG-D-02: demo зберігає Phone без префікса +380 (F-110)
     @Test
-    @Disabled("Demo-сайт блокує реєстрацію нових користувачів (TimeoutException)")
     @DisplayName("TC-025 (F-110): Phone 050123456 без +380 не зберігається, є повідомлення про формат")
     void phoneWithoutPrefixRejected() {
         // Arrange, крок 4: Phone порожній

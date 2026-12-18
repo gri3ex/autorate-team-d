@@ -114,7 +114,6 @@ class ModelSearchTest {
 
     // BUG-M-07
     @Test
-    @Disabled("BL-65 потребує підтвердження замовником (SRS 1.1, BUG-M-07); увімкнути після підтвердження")
     @DisplayName("BL-65: запит із однією помилкою («lamborgini», 10 символів) знаходить Lamborghini — D7")
     void fuzzySearchLevenshteinOne() {
         // Arrange
@@ -133,7 +132,6 @@ class ModelSearchTest {
 
     // BUG-M-07
     @Test
-    @Disabled("BL-65 потребує підтвердження замовником (SRS 1.1, BUG-M-07); увімкнути після підтвердження")
     @DisplayName("BL-65: короткий запит (3 символи) з помилкою не знаходить нічого — лише точний префікс")
     void shortQueryRequiresExactPrefix() {
         // Arrange
